@@ -1,19 +1,28 @@
-import { useCallback, useState } from "react";
+import { Route, Routes } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
 
-import "./App.css";
+import Navigation from './components/Navigation';
+
+const Home = lazy(() => import('./pages/Home'));
+const About = lazy(() => import('./pages/About'));
+const Contact = lazy(() => import('./pages/Contact'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+
+import './App.css';
 
 function App() {
-  const ref = useCallback((node: HTMLInputElement) => {
-    node?.focus();
-  }, []);
-
-  const [show, setShow] = useState(false);
-
   return (
-    <>
-      <button onClick={() => setShow((prev) => !prev)}>toggle</button>
-      {show && <input defaultValue={"Hello world"} ref={ref} />}
-    </>
+    <div>
+      <Navigation />
+      <Suspense fallback={<div>Loading...</div>}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
+    </div>
   );
 }
 
