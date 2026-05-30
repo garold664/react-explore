@@ -1,18 +1,12 @@
-import { useCallback, useState } from "react";
 
 import "./App.css";
+import { ToggleInput } from "./components/ToggleInput/ToggleInput";
 
 function App() {
-  const ref = useCallback((node: HTMLInputElement) => {
-    node?.focus();
-  }, []);
-
-  const [show, setShow] = useState(false);
 
   return (
     <>
-      <button onClick={() => setShow((prev) => !prev)}>toggle</button>
-      {show && <input defaultValue={"Hello world"} ref={ref} />}
+      <ToggleInput />
     </>
   );
 }
