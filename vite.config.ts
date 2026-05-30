@@ -8,7 +8,7 @@ export default defineConfig({
   plugins: [react()],
   test: {
     environment: "jsdom",
-    globals: true,
+    globals: true, // ! allows to write describe, it, expect without import ???
     setupFiles: "./src/test/setupTests.ts",
   },
 });

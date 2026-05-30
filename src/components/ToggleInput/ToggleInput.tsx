@@ -7,9 +7,9 @@ export function ToggleInput() {
   }, []);
   return (
     <>
-      <button onClick={() => setShow((prev) => !prev)}>toggle</button>
+      <button name="toggle" onClick={() => setShow((prev) => !prev)}>toggle</button>
 
-      {show && <input defaultValue={"Hello world"} name="hello" ref={ref} />}
+      {show && <input defaultValue={"Hello world"} name="hello" aria-label="hello" ref={ref} />}
 
     </>
   );
