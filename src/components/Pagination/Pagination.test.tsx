@@ -3,6 +3,18 @@ import { describe, expect, it, vi } from "vitest";
 import Pagination from "./Pagination";
 import userEvent from "@testing-library/user-event";
 
+// ! vi.mock intercepts and replaces the real math.ts utility file with a fake "mocked" version during testing.
+vi.mock("../../utils/math.ts", () => {
+  // The relative path to the real file you want to intercept.
+  return {
+    range: () => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+  };
+});
+
+// ! vi.mock cal is hoisted to top of the file
+// ! don't put it in beforeEach, only one of theses will actually mock a module ‼️
+
+// When <Pagination /> runs inside render(), it calls range(). Because of vi.mock, it receives your hardcoded array of 10 items. This allows your assertions (expect) to safely verify that exactly 10 HTML elements are rendered with matching text from "1" to "10".To learn more about isolating your code during testing, look into the Vitest Mocking Documentation.
 describe("Pagination", () => {
   it("renders correct pagination", () => {
     const limit = 10;
@@ -42,19 +54,18 @@ describe("Pagination", () => {
     const handleSelectPage = vi.fn(); // ! mock function that we can check if it was called
     render(
       <Pagination
-      total={100}
-      limit={10}
-      currentPage={1}
-      selectPage={handleSelectPage}
+        total={100}
+        limit={10}
+        currentPage={1}
+        selectPage={handleSelectPage}
       />,
     );
-    
+
     const pageContainers = screen.getAllByTestId("page-container");
     await user.click(pageContainers[0]);
 
     expect(handleSelectPage).toHaveBeenCalledOnce();
-    expect(handleSelectPage).toHaveBeenCalledWith(1); // ! Ensure that a mock function is called with specific arguments. 
+    expect(handleSelectPage).toHaveBeenCalledWith(1); // ! Ensure that a mock function is called with specific arguments.
     // % Also under the alias expect.toBeCalledWith.
-
   });
 });
