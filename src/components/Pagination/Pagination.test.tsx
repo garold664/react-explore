@@ -3,13 +3,15 @@ import { describe, expect, it, vi } from "vitest";
 import Pagination from "./Pagination";
 import userEvent from "@testing-library/user-event";
 
+import * as utils from "../../utils/math";
+
 // ! vi.mock intercepts and replaces the real math.ts utility file with a fake "mocked" version during testing.
-vi.mock("../../utils/math.ts", () => {
-  // The relative path to the real file you want to intercept.
-  return {
-    range: () => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
-  };
-});
+// vi.mock("../../utils/math.ts", () => {
+//   // The relative path to the real file you want to intercept.
+//   return {
+//     range: () => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+//   };
+// });
 
 // ! vi.mock cal is hoisted to top of the file
 // ! don't put it in beforeEach, only one of theses will actually mock a module ‼️
@@ -67,5 +69,17 @@ describe("Pagination", () => {
     expect(handleSelectPage).toHaveBeenCalledOnce();
     expect(handleSelectPage).toHaveBeenCalledWith(1); // ! Ensure that a mock function is called with specific arguments.
     // % Also under the alias expect.toBeCalledWith.
+  });
+
+  it("spies on utils", () => {
+    vi.spyOn(utils, "range");
+    //! this one won't mock the return value, it will just spy
+    render(
+      <Pagination
+        total={100}
+        limit={10}
+        currentPage={1}
+      />)
+      expect(utils.range).toHaveBeenCalledWith(1, 11)
   });
 });
