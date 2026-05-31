@@ -6,4 +6,8 @@ export const isValidValue = (num: number) => {
     return false;
   }
   return true;
-}
+};
+
+export const range = (start: number, end: number) => {
+  return [...Array(end - start).keys()].map((el) => el + start);
+};
