@@ -1,13 +1,15 @@
 import { use } from "react";
+import NestedInAbout from "./components/NestedInAbout/NestedInAbout";
+
+const AboutDelay = 2000;
 
 const dataPromise: Promise<{ message: string }> = new Promise((res) => {
   setTimeout(() => {
     res({ message: "Data Fetched!" });
-  }, 2000);
+  }, AboutDelay);
 });
 
 const About = () => {
-
   const albums = use(dataPromise);
 
   return (
@@ -18,6 +20,9 @@ const About = () => {
       <p>
         This page was artificially made heavy to demonstrate loading states.
       </p>
+      {/*<Suspense fallback={"NestedInAbout Loading..."}>*/}
+        <NestedInAbout />
+      {/*</Suspense>*/}
     </div>
   );
 };
