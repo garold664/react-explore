@@ -27,8 +27,12 @@ function createResource<T>(promise: Promise<T>) {
 }
 
 // 2. Initialize the resource OUTSIDE the component (to keep it stable)
-export const resource = createResource<{ message: string }>(
-  new Promise((resolve) => {
-    setTimeout(() => resolve({ message: "Loaded without hooks!" }), 3000);
-  }),
-);
+export function createContactResource() {
+  return createResource<{ message: string }>(
+    new Promise((resolve) => {
+      setTimeout(() => resolve({ message: "Loaded without hooks!" }), 3000);
+    }),
+  );
+}
+
+export const resource = createContactResource();
