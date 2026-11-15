@@ -4,14 +4,17 @@ import { Route, Routes } from "react-router-dom";
 import Navigation from "./components/Navigation";
 
 const Home = lazy(() => import("./pages/Home/Home"));
-const About = lazy(() => import("./pages/About/About"));
-const Contact = lazy(() => import("./pages/Contact"));
+// const About = lazy(() => import("./pages/About/About"));
+// const Contact = lazy(() => import("./pages/Contact"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 import "./App.css";
+import About from "./pages/About/About";
+import Contact from "./pages/Contact";
 
 function App() {
   // const location = useLocation();
+
   return (
     // ! The reason you don't see the fallback is that once a Suspense boundary has already "resolved" (successfully rendered its content), React will try to avoid hiding that already-revealed content when you navigate to a new route.
     <div>
