@@ -7,6 +7,7 @@ const Home = lazy(() => import("./pages/Home/Home"));
 // const About = lazy(() => import("./pages/About/About"));
 // const Contact = lazy(() => import("./pages/Contact"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+const Dummy = lazy(() => import("./pages/Dummy"));
 
 import "./App.css";
 import About from "./pages/About/About";
@@ -21,6 +22,14 @@ function App() {
       <Navigation />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route
+          path="/dummy"
+          element={
+            <Suspense fallback={<div>Loading...</div>}>
+              <Dummy />
+            </Suspense>
+          }
+        />
 
         <Route
           path="/about"
